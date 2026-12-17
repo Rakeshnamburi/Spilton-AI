@@ -27,12 +27,28 @@ jobs:
       Models__DevelopmentEnabled: "true"
       Models__Default: development
       ASPNETCORE_ENVIRONMENT: Development
+      Rag__ModelPath: ${{ github.workspace }}/.local/models/minilm
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
+      - name: Download the pinned embedding model
+        run: |
+          mkdir -p .local/models/minilm
+          base=https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+          curl -fsSL --retry 3 -o .local/models/minilm/model.onnx "$base/onnx/model.onnx"
+          curl -fsSL --retry 3 -o .local/models/minilm/vocab.txt "$base/vocab.txt"
+          cd .local/models/minilm
+          sha256sum -c - <<'SUMS'
+          6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452  model.onnx
+          07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3  vocab.txt
+          SUMS
       - run: dotnet restore Spilton.slnx --locked-mode
+      - name: Apply database migrations
+        run: |
+          dotnet tool restore
+          dotnet ef database update --project backend/Spilton.Api
       - run: dotnet test Spilton.slnx --no-restore --configuration Release
   frontend:
     runs-on: ubuntu-latest
