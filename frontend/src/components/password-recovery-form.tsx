@@ -66,7 +66,7 @@ export function PasswordRecoveryForm({ initialEmail = "" }: { initialEmail?: str
 
   const step = stage === "email" ? 1 : stage === "code" ? 2 : 3;
   return <main className="auth-page auth-single-page">
-    <Link href="/" className="brand"><span className="brand-mark">S</span> Spilton <span className="muted">AI</span></Link>
+    <Link href="/" className="brand auth-logo" aria-label="Spilton AI home" />
     <section className="auth-card">
       <p className="eyebrow">SECURE ACCOUNT RECOVERY</p>
       <h1>{stage === "done" ? "Password changed" : "Reset your password"}</h1>

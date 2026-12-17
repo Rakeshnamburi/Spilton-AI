@@ -74,3 +74,8 @@ input { display: block; width: 100%; padding: 13px 14px; border: 1px solid #ccd5
   .sidebar .brand { font-size: 18px; margin-right: auto; } .new-chat { margin: 0; padding: 8px; font-size: 12px; } .sidebar-history, .profile { display: none; } .logout { margin: 0; }
   .topbar { padding: 16px 20px; } .chat-body { padding: 16px 20px; } .welcome { padding: 34px 0 42px; } .welcome h1 { font-size: 28px; } .welcome .muted { font-size: 13px; } .auth-card { padding: 25px; }
 }
+/* Tablets in portrait are too narrow for the two-column sign-in layout. */
+@media (min-width: 701px) and (max-width: 900px) {
+  .auth-page:not(.auth-single-page) { display:block; } .auth-showcase { display:none; } .auth-mobile-brand { display:block; margin-inline:auto; }
+}
+.auth-logo { width:220px; min-height:60px; background:url('/spilton-ai-logo.svg') center/contain no-repeat; }

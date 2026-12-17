@@ -18,3 +18,4 @@
 .sp-mobile-close{color:#675f55}
 .sp-app :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
 .sp-section-label,.sp-history h2,.sp-history-empty,.sp-sidebar .sp-muted{color:#66728c}.sp-history-open,.sp-history-action{color:#3d4a66}.sp-history-row:hover,.sp-history-row.selected{background:#e3eafa}.sp-history{border-top-color:#dbe2f1;scrollbar-color:#c5cfe6 transparent}.sp-sidebar .sp-link{color:#1d4ed8}.sp-sidebar .sp-profile small{color:#66728c}.sp-sidebar .sp-profile button{color:#3d4a66}
+@media(max-height:600px){.sp-sidebar{overflow-y:auto}.sp-sidebar>*{flex-shrink:0}.sp-history{flex:none;overflow:visible}}
