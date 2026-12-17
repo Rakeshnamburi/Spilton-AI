@@ -4,16 +4,17 @@
 
 .sp-modal label{display:block;font-size:11px;font-weight:600;color:#4b5870;margin:12px 0}.sp-modal label input{display:block;width:100%;margin-top:7px;padding:10px 12px;border:1px solid #dbe3f1;border-radius:8px;background:#fff;color:#24324a}.sp-modal label input:disabled{background:#f1f4f8;color:#7b8799}
 
-/* Spilton signature navigation: warm paper, graphite and terracotta. */
-.sp-sidebar{background:linear-gradient(165deg,#f4f0e7 0%,#ece5d9 100%);color:#272621;border-right:1px solid #ded5c6}
-.sp-brand{color:#24231f}.sp-brand b{color:#a64f32}.sp-brand small{color:#817a6f}
-.sp-brand-symbol{background:#bd5d3a;color:#fff;box-shadow:0 8px 24px #8f45242b}
-.sp-new{background:#282722;border-color:#282722;color:#fff;box-shadow:0 5px 15px #27251f1c}.sp-new:hover{background:#413f38}
+/* Spilton signature navigation: cool light surface with the Spilton blue. */
+.sp-sidebar{background:linear-gradient(165deg,#f6f8fe 0%,#edf1fb 100%);color:#15213a;border-right:1px solid #dfe5f2}
+.sp-brand{color:#15213a}.sp-brand b{color:#2563eb}.sp-brand small{color:#6b7690}
+.sp-brand-symbol{background:#2563eb;color:#fff;box-shadow:0 8px 24px #2563eb2b}
+.sp-new{background:#1d4ed8;border-color:#1d4ed8;color:#fff;box-shadow:0 5px 15px #1d4ed81c}.sp-new:hover{background:#1e40af}
 .sp-search{border-color:#d8cfc1;color:#7c756a;background:#faf7f1}
-.sp-nav{color:#4c4942}.sp-nav:hover{background:#e5dccd;color:#25241f}.sp-nav.active{background:#dfc5aa;color:#71351f}
-.sp-nav small{border-color:#cfc4b4;color:#746c60}.sp-history{border-top-color:#d9d0c3;scrollbar-color:#c6b9a8 transparent}
+.sp-nav{color:#3d4a66}.sp-nav:hover{background:#e3eafa;color:#15213a}.sp-nav.active{background:#d8e4ff;color:#1e40af}
+.sp-nav small{border-color:#cdd6ea;color:#66728c}.sp-history{border-top-color:#d9d0c3;scrollbar-color:#c6b9a8 transparent}
 .sp-section-label,.sp-history h2,.sp-history-empty,.sp-muted{color:#837a6e}
 .sp-history-row:hover,.sp-history-row.selected{background:#e2d6c6}.sp-history-open{color:#393731}.sp-history-action{color:#796f62}.sp-link{color:#8d4229}
-.sp-sidebar-bottom{border-top-color:#d8cfc2}.sp-profile strong{color:#302f2a}.sp-profile small,.sp-profile button{color:#756d62}.sp-avatar{background:#b65a3a;color:#fff}
+.sp-sidebar-bottom{border-top-color:#dbe2f1}.sp-profile strong{color:#302f2a}.sp-profile small,.sp-profile button{color:#756d62}.sp-avatar{background:#2563eb;color:#fff}
 .sp-mobile-close{color:#675f55}
-.sp-app :focus-visible{outline:3px solid #b65a3a;outline-offset:2px}
+.sp-app :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.sp-section-label,.sp-history h2,.sp-history-empty,.sp-sidebar .sp-muted{color:#66728c}.sp-history-open,.sp-history-action{color:#3d4a66}.sp-history-row:hover,.sp-history-row.selected{background:#e3eafa}.sp-history{border-top-color:#dbe2f1;scrollbar-color:#c5cfe6 transparent}.sp-sidebar .sp-link{color:#1d4ed8}.sp-sidebar .sp-profile small{color:#66728c}.sp-sidebar .sp-profile button{color:#3d4a66}

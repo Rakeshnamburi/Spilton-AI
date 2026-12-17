@@ -48,7 +48,7 @@ export function ImageGenerator() {
 
   return <main className="image-workspace">
     <header><Link href="/chat" className="image-brand" aria-label="Back to Spilton AI"/><Link href="/chat">Back to chat</Link></header>
-    <section className="image-hero"><span><Sparkles size={17}/> SPILTON IMAGE STUDIO</span><h1>Create an image from your idea</h1><p>Describe the scene, style, colours and important details. Your configured provider creates the image securely.</p></section>
+    <section className="image-hero"><span><Sparkles size={17}/> SPILTON IMAGE STUDIO</span><h1>Create an image from your idea</h1><p>Describe the scene, style, colours and important details. Spilton creates the image for you.</p></section>
     <div className="image-grid">
       <form className="image-card" onSubmit={generate}>
         <label htmlFor="image-prompt">Describe your image</label>
@@ -56,7 +56,7 @@ export function ImageGenerator() {
         <div className="image-layouts" role="group" aria-label="Image layout">
           {[['square','Square'],['portrait','Portrait'],['landscape','Landscape']].map(([value,label])=><button type="button" key={value} className={layout===value?'selected':''} onClick={()=>setLayout(value)}>{label}</button>)}
         </div>
-        {capability && !capability.configured && <div className="image-notice"><strong>Provider setup required</strong><span>Add the image-generation variables in Render, then redeploy. No API key is stored in the browser.</span></div>}
+        {capability && !capability.configured && <div className="image-notice"><strong>Image creation is not available yet</strong><span>It has not been switched on for this workspace. Chat, documents and exam preparation work as usual.</span></div>}
         {error && <div className="error-message" role="alert">{error}</div>}
         <button className="image-generate" disabled={busy || !prompt.trim() || capability?.configured === false}>{busy?<><LoaderCircle className="spin"/>Creating image…</>:<><Sparkles/>Generate image</>}</button>
       </form>
