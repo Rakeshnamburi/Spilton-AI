@@ -16,9 +16,11 @@ public sealed class CodingWorkspacePolicy
     { ".env",".env.local","id_rsa","id_ed25519","credentials","credentials.json","secrets.json" };
     public string Resolve(string root,string relative)
     {
-        if(string.IsNullOrWhiteSpace(relative)||Path.IsPathRooted(relative)||relative.IndexOfAny(Path.GetInvalidPathChars())>=0)
+        // Treat Windows separators and drive letters the same way on every host OS.
+        var portable=(relative??string.Empty).Replace('\\','/');
+        if(string.IsNullOrWhiteSpace(relative)||portable.StartsWith('/')||(portable.Length>1&&portable[1]==':')||relative.IndexOfAny(Path.GetInvalidPathChars())>=0)
             throw new ArgumentException("Choose a relative workspace path.");
-        var normalized=relative.Replace('/',Path.DirectorySeparatorChar);
+        var normalized=portable.Replace('/',Path.DirectorySeparatorChar);
         if(normalized.Split(Path.DirectorySeparatorChar).Any(x=>x is ".." or "."||SecretNames.Contains(x)))
             throw new UnauthorizedAccessException("That path is outside the allowed coding workspace or contains a protected file.");
         var full=Path.GetFullPath(Path.Combine(root,normalized));
