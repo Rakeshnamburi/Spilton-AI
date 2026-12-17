@@ -11,14 +11,8 @@ public sealed class EmailDeliveryException(string message, System.Net.HttpStatus
     public string? ProviderCode { get; } = providerCode;
     public static string PublicMessage(Exception exception, string kind)
     {
-        if (exception is not EmailDeliveryException delivery) return $"The email service could not send your {kind}. Please try again later.";
-        return delivery.StatusCode switch
-        {
-            System.Net.HttpStatusCode.Unauthorized => "Brevo rejected the API key. Create a new Brevo API v3 key and update Email__BrevoApiKey in Render.",
-            System.Net.HttpStatusCode.Forbidden => "Brevo has not activated sending for this account. Complete Brevo phone/account verification, then try again.",
-            System.Net.HttpStatusCode.BadRequest => "Brevo rejected the sender address. Verify Email__FromAddress under Brevo → Senders, domains, IPs.",
-            _ => $"The email service could not send your {kind}. Please try again later."
-        };
+        // Provider and configuration details belong in server logs, never in the UI.
+        return $"We couldn't send your {kind}. Please try again later.";
     }
 }
 
